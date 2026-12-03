@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free AI — Chat with open AI models</title>
+  <meta name="description" content="Free AI is a chat app for open AI models, with optional web search and conversations synced across devices.">
+  <meta name="theme-color" content="#0b0b10">
+
+  <!-- Apply the saved theme and text direction before the first paint. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem("free-ai-theme");
+        var dir = localStorage.getItem("free-ai-dir");
+        var rtlLanguage = /^(fa|ar|he|ur)\b/i.test(navigator.language || "");
+
+        root.dataset.theme = theme === "light" ? "light" : "dark";
+        root.dir = (dir === "rtl" || dir === "ltr")
+          ? dir
+          : (rtlLanguage ? "rtl" : "ltr");
+      } catch (error) {
+        root.dataset.theme = "dark";
+      }
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="bgw" aria-hidden="true"><i></i><i></i></div>
+
+  <div class="wrap">
+
+    <!-- Header -->
+    <header class="hd">
+      <div class="bt">
+        <h1>Free AI</h1>
+        <small>Chat with open AI models</small>
+      </div>
+
+      <div class="tools">
+        <button id="dirBtn" class="ib txt" type="button" aria-label="Switch text direction">
+          <span id="dirLabel">LTR</span>
+        </button>
+
+        <button id="themeBtn" class="ib" type="button" aria-label="Switch between light and dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.7 6.7 0 0 0 21 12.8z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Feature card -->
+    <section class="card feat" aria-labelledby="app-title">
+      <div class="fm">
+        <div class="lg">
+          <img src="../favicon-96x96.png" alt="" width="48" height="48">
+        </div>
+
+        <div class="ft2">
+          <b id="app-title">Free AI <span class="ver">openrouter/free</span></b>
+          <small>A simple chat app for open AI models. Ask a question, watch the answer appear, and pick up old conversations on any device after you sign in.</small>
+
+          <div class="protos">
+            <span class="ptag ac">OpenRouter</span>
+            <span class="ptag">Supabase</span>
+            <span class="ptag">Cloudflare Workers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fa2">
+        <a class="b bp" href="../login/">Sign in</a>
+        <a class="b" href="https://github.com/hosseinb1111/open-router-simple-ai" target="_blank" rel="noopener">Source code</a>
+      </div>
+    </section>
+
+    <!-- Guide -->
+    <section class="card guide" aria-labelledby="guide-title">
+      <div class="guide-hd">
+        <svg class="gi" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12h4l2-6 4 12 2-6h6"/>
+        </svg>
+        <h2 id="guide-title">How it works</h2>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="snum">1</span>
+          <div class="sc">
+            <b>Sign in with Google</b>
+            <p>Your conversations are saved to your account, so you can return to them from any device.</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="snum">2</span>
+          <div class="sc">
+            <b>Ask anything</b>
+            <p>Answers appear as they are generated. Code blocks include a copy button.</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="snum">3</span>
+          <div class="sc">
+            <b>Turn on search when needed</b>
+            <p>Web search runs only when you enable it in the chat, and its sources are listed with the answer.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Accordion -->
+    <div class="card acard">
+      <button class="ah" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">
+        <span class="si" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        </span>
+        <span class="at">
+          <b>Is Free AI free to use?</b>
+          <small>What free means here</small>
+        </span>
+        <svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="acc" id="faq-1" role="region" aria-labelledby="faq-1-btn" inert>
+        <div class="clip">
+          <div class="inr">
+            <p>The app is free to use. It sends requests to OpenRouter's free models, which can have rate limits, slower responses and changing availability.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card acard">
+      <button class="ah" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">
+        <span class="si" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </span>
+        <span class="at">
+          <b>Where are my chats stored?</b>
+          <small>Synced to your account</small>
+        </span>
+        <svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="acc" id="faq-2" role="region" aria-labelledby="faq-2-btn" inert>
+        <div class="clip">
+          <div class="inr">
+            <p>Conversations and messages are saved in Supabase. Row Level Security makes sure each account can read only its own chats.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card acard">
+      <button class="ah" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">
+        <span class="si" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </span>
+        <span class="at">
+          <b>Are my API keys exposed?</b>
+          <small>Kept on the server</small>
+        </span>
+        <svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="acc" id="faq-3" role="region" aria-labelledby="faq-3-btn" inert>
+        <div class="clip">
+          <div class="inr">
+            <p>No. The browser talks to a Cloudflare Worker, which holds the OpenRouter and Tavily keys. The keys are never sent to the page.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick links -->
+    <nav class="qk" aria-label="Quick links">
+      <a class="qc" href="../login/">
+        <span class="qi">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <span class="qt">
+          <b>Start chatting</b>
+          <small>Sign in and open your conversations</small>
+        </span>
+        <svg class="qg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <a class="qc q-code" href="https://github.com/hosseinb1111/open-router-simple-ai/issues" target="_blank" rel="noopener">
+        <span class="qi">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+        </span>
+        <span class="qt">
+          <b>Report an issue</b>
+          <small>Found a bug? Tell the maintainer on GitHub</small>
+        </span>
+        <svg class="qg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="foot">
+      <div class="dev">
+        <span>Built with</span>
+        <b>Supabase</b>,
+        <b>Cloudflare Workers</b>
+        and
+        <b>OpenRouter</b>
+      </div>
+
+      <nav class="lk" aria-label="Project links">
+        <a href="https://github.com/hosseinb1111/open-router-simple-ai" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+          GitHub
+        </a>
+        <a href="https://github.com/hosseinb1111/open-router-simple-ai/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </nav>
+
+      <p class="copy">AI answers can be inaccurate. Check important information before you rely on it.</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

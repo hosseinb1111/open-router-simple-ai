@@ -1,0 +1,17 @@
+# Cloudflare Worker configuration.
+#
+# The worker name must stay "api". The frontend calls
+# https://api.ai09.workers.dev/ (see WORKER_URL in chat.html).
+name = "api"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# Public values only. Never put API keys in this file.
+#
+# Secrets are read from GitHub Actions secrets during deployment:
+#   OPENROUTER_API_KEY
+#   TAVILY_API_KEY
+#   SUPABASE_ANON_KEY   (the Supabase publishable key)
+[vars]
+SUPABASE_URL = "https://houpacapqrrvfqzzrlxs.supabase.co"
