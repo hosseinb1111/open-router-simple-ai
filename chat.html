@@ -1107,10 +1107,21 @@
 
 <div id="toast" class="toast"></div>
 
+<script src="config.js"></script>
 <script>
 
-  const SUPABASE_URL = "https://houpacapqrrvfqzzrlxs.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YlFSX-js_1YUsqGxc4BeHQ_bhmlE5Le";
+  const APP_CONFIG = window.APP_CONFIG || {};
+
+  if (!APP_CONFIG.SUPABASE_URL || !APP_CONFIG.SUPABASE_PUBLISHABLE_KEY) {
+    const notice = document.createElement("p");
+    notice.style.cssText = "padding:24px;font-family:sans-serif;line-height:1.6";
+    notice.textContent = "config.js is missing. For local development, copy config.example.js to config.js and fill in your Supabase values.";
+    document.body.replaceChildren(notice);
+    throw new Error("Supabase configuration is missing.");
+  }
+
+  const SUPABASE_URL = APP_CONFIG.SUPABASE_URL;
+  const SUPABASE_PUBLISHABLE_KEY = APP_CONFIG.SUPABASE_PUBLISHABLE_KEY;
   const WORKER_URL = "https://api.ai09.workers.dev/";
   const LOGIN_PAGE = "./login/";
   const CHAT_STORAGE_KEY = "free-ai-current-chat";
