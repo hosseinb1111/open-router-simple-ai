@@ -1,0 +1,106 @@
+name: Deploy frontend to GitHub Pages
+
+# Builds the static site and writes config.js from repository secrets.
+# In Settings → Pages, set Source to "GitHub Actions" for this workflow to publish.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check Supabase secrets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          missing=0
+
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "::error::Repository secret SUPABASE_URL is not set"
+            missing=1
+          fi
+
+          if [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Repository secret SUPABASE_ANON_KEY is not set"
+            missing=1
+          fi
+
+          case "$SUPABASE_URL" in
+            https://*) ;;
+            *)
+              echo "::error::SUPABASE_URL must start with https://"
+              missing=1
+              ;;
+          esac
+
+          exit $missing
+
+      - name: Assemble site
+        run: |
+          rm -rf _site
+          mkdir -p _site
+
+          # Copy only committed files, minus the backend and deploy-only files.
+          git ls-files -z \
+            | grep -zv -E '^(\.github/|worker\.js$|wrangler\.toml$|config\.example\.js$)' \
+            | tar --null -T - -cf - \
+            | tar -xf - -C _site
+
+          touch _site/.nojekyll
+
+      - name: Write runtime config from secrets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          # The publishable key is meant for browsers, so anyone who opens
+          # the site can read it. Row Level Security protects the data.
+          node -e '
+            const fs = require("fs");
+            const config = {
+              SUPABASE_URL: process.env.SUPABASE_URL,
+              SUPABASE_PUBLISHABLE_KEY: process.env.SUPABASE_ANON_KEY
+            };
+            fs.writeFileSync(
+              "_site/config.js",
+              "window.APP_CONFIG = Object.freeze(" + JSON.stringify(config, null, 2) + ");\n"
+            );
+          '
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
