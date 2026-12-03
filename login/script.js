@@ -11,12 +11,13 @@
   ===================================================== */
 
   /*
-   * The publishable key is designed to run in browsers.
-   * Database access is protected by Row Level Security.
-   * Never put the service_role key in frontend code.
+   * Set by config.js, which the GitHub Pages workflow generates from
+   * repository secrets. The publishable key is meant for browsers, and
+   * Row Level Security protects the data. Never add the service_role key.
    */
-  const SUPABASE_URL = "https://houpacapqrrvfqzzrlxs.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YlFSX-js_1YUsqGxc4BeHQ_bhmlE5Le";
+  const APP_CONFIG = window.APP_CONFIG || {};
+  const SUPABASE_URL = APP_CONFIG.SUPABASE_URL || "";
+  const SUPABASE_PUBLISHABLE_KEY = APP_CONFIG.SUPABASE_PUBLISHABLE_KEY || "";
 
   /* Resolved against this page, so it works on GitHub Pages and locally. */
   const CHAT_URL = new URL("../chat.html", window.location.href).href;
@@ -246,6 +247,17 @@
   ===================================================== */
 
   function start() {
+    if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+      googleButton.disabled = true;
+
+      showNotice(
+        "Sign-in is not configured",
+        "config.js is missing the Supabase URL or key."
+      );
+
+      return;
+    }
+
     if (
       !window.supabase ||
       typeof window.supabase.createClient !== "function"
