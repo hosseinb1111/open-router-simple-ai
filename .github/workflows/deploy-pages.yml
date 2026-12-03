@@ -24,7 +24,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Check Supabase secrets
         env:
@@ -86,9 +86,11 @@ jobs:
           '
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          # Keeps .nojekyll, which v5 skips by default.
+          include-hidden-files: true
 
   deploy:
     name: Deploy to GitHub Pages
@@ -103,4 +105,4 @@ jobs:
     steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
