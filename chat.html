@@ -1262,6 +1262,22 @@
   const chatSearchInput = document.getElementById("chatSearchInput");
   const newChatBtn = document.getElementById("newChatBtn");
   const signOutBtn = document.getElementById("signOutBtn");
+
+  signOutBtn.addEventListener("click", async () => {
+    if (isGenerating) {
+      stopGeneration();
+    }
+
+    localStorage.removeItem(CHAT_STORAGE_KEY);
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      console.error("Sign out failed:", error);
+    }
+
+    window.location.replace(LOGIN_PAGE);
+  });
   const userAvatar = document.getElementById("userAvatar");
   const userName = document.getElementById("userName");
   const userEmail = document.getElementById("userEmail");
