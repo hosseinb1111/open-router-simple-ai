@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free AI — Sign in</title>
+  <meta name="description" content="Sign in to Free AI and keep your conversations synced across devices.">
+  <meta name="theme-color" content="#0b0b10">
+
+  <!-- Apply the saved theme and text direction before the first paint. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem("free-ai-theme");
+        var dir = localStorage.getItem("free-ai-dir");
+        var rtlLanguage = /^(fa|ar|he|ur)\b/i.test(navigator.language || "");
+
+        root.dataset.theme = theme === "light" ? "light" : "dark";
+        root.dir = (dir === "rtl" || dir === "ltr")
+          ? dir
+          : (rtlLanguage ? "rtl" : "ltr");
+      } catch (error) {
+        root.dataset.theme = "dark";
+      }
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="bgw" aria-hidden="true"><i></i><i></i></div>
+
+  <div class="wrap">
+
+    <!-- Header -->
+    <header class="hd">
+      <a class="bt" href="../index/">
+        <h1>Free AI</h1>
+        <small>Back to home</small>
+      </a>
+
+      <div class="tools">
+        <button id="dirBtn" class="ib txt" type="button" aria-label="Switch text direction">
+          <span id="dirLabel">LTR</span>
+        </button>
+
+        <button id="themeBtn" class="ib" type="button" aria-label="Switch between light and dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.7 6.7 0 0 0 21 12.8z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Feature card -->
+    <section class="card feat" aria-labelledby="welcome-title">
+      <div class="fm">
+        <div class="lg">
+          <img src="../favicon-96x96.png" alt="" width="48" height="48">
+        </div>
+
+        <div class="ft2">
+          <b id="welcome-title">Welcome to Free AI <span class="ver">Google sign-in</span></b>
+          <small>Sign in with Google to keep your conversations saved and available across your devices.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sign-in input section -->
+    <section class="card sec" aria-labelledby="signin-title">
+      <h2 id="signin-title" class="sec-title">Sign in</h2>
+
+      <button id="googleButton" class="gbtn" type="button">
+        <svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M21.35 12.18c0-.72-.06-1.41-.18-2.08H12v3.94h5.24a4.48 4.48 0 0 1-1.95 2.94v2.45h3.15c1.84-1.7 2.91-4.2 2.91-7.25Z"/>
+          <path fill="#34A853" d="M12 21.5c2.63 0 4.84-.87 6.45-2.36l-3.15-2.45c-.87.58-1.98.92-3.3.92-2.54 0-4.69-1.72-5.46-4.03H3.28v2.52A9.73 9.73 0 0 0 12 21.5Z"/>
+          <path fill="#FBBC05" d="M6.54 13.58A5.84 5.84 0 0 1 6.23 12c0-.55.11-1.09.31-1.58V7.9H3.28A9.75 9.75 0 0 0 2.25 12c0 1.57.38 3.05 1.03 4.1l3.26-2.52Z"/>
+          <path fill="#EA4335" d="M12 6.39c1.43 0 2.71.49 3.72 1.45l2.8-2.79C16.83 3.48 14.63 2.5 12 2.5a9.73 9.73 0 0 0-8.72 5.4l3.26 2.52C7.31 8.11 9.46 6.39 12 6.39Z"/>
+        </svg>
+        <span id="googleButtonText">Continue with Google</span>
+      </button>
+
+      <p id="message" class="msg" role="status" aria-live="polite"></p>
+
+      <div class="gnote">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+        </svg>
+        <span>Sign-in is handled by Supabase Auth. Free AI never sees your Google password.</span>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="foot">
+      <div class="dev">
+        <span>Built with</span>
+        <b>Supabase Auth</b>
+        and
+        <b>Cloudflare Workers</b>
+      </div>
+
+      <nav class="lk" aria-label="Links">
+        <a href="../index/">About Free AI</a>
+        <a href="https://github.com/hosseinb1111/open-router-simple-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </footer>
+
+  </div>
+
+  <!-- Notice overlay: shown when sign-in cannot start -->
+  <div id="notice-overlay" class="hidden" role="dialog" aria-modal="true"
+       aria-labelledby="notice-title" aria-describedby="notice-text"
+       aria-hidden="true" inert>
+    <div class="notice-card">
+      <div class="notice-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <path d="M12 9v4"/><path d="M12 17h.01"/>
+        </svg>
+      </div>
+      <h3 id="notice-title">Sign-in is unavailable</h3>
+      <p id="notice-text">Something went wrong while loading sign-in.</p>
+      <p class="notice-sub">Check your connection, then try again.</p>
+      <div class="notice-actions">
+        <button id="noticeDismiss" class="b" type="button">Dismiss</button>
+        <button id="noticeRetry" class="b bp" type="button">Try again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase client library. Must load before script.js. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>

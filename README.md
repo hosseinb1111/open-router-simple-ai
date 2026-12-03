@@ -69,9 +69,26 @@ The Worker verifies Supabase JWTs locally using the project's JWKS keys instead 
 ```text
 open-router-simple-ai/
 │
-├── index.html
-├── chat.html
-├── favicon.ico
+├── .github/workflows/
+│   ├── deploy-worker.yml          Deploys worker.js to Cloudflare
+│   └── supabase-keepalive.yml     Pings Supabase every 12 hours
+│
+├── index/                         Landing page
+│   ├── index.html
+│   ├── styles.css
+│   └── script.js
+│
+├── login/                         Google sign-in page
+│   ├── index.html
+│   ├── styles.css
+│   └── script.js
+│
+├── chat.html                      Chat application
+├── worker.js                      Cloudflare Worker (API proxy)
+├── wrangler.toml                  Worker configuration
+├── index.html                     Redirects to index/
+├── .gitignore
+├── favicon files, apple-touch-icon.png, site.webmanifest
 ├── README.md
 └── LICENSE
 ```
@@ -155,30 +172,28 @@ http://localhost:3000/chat.html
 
 ## Frontend configuration
 
-Both `index.html` and `chat.html` need your Supabase project information.
+The sign-in page (`login/script.js`) and `chat.html` need your Supabase project information. The landing page in `index/` does not connect to Supabase.
 
-Replace:
+In `login/script.js`, replace:
 
 ```javascript
-const SUPABASE_URL =
-  "YOUR_SUPABASE_URL";
-
-const SUPABASE_PUBLISHABLE_KEY =
-  "YOUR_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
 ```
-
-with your actual Supabase values.
 
 In `chat.html`, also set the Cloudflare Worker URL:
 
 ```javascript
-const WORKER_URL =
-  "https://your-worker.your-subdomain.workers.dev";
+const WORKER_URL = "https://your-worker.your-subdomain.workers.dev";
 ```
+
+The Worker is named `api` in `wrangler.toml`, so its URL is `https://api.<your-subdomain>.workers.dev/`.
 
 The Supabase publishable/anon key is designed to be usable in client-side applications. Database access is protected by Row Level Security.
 
 Do not put the Supabase `service_role` key in the frontend.
+
+The theme and text direction are saved in `localStorage` under `free-ai-theme` and `free-ai-dir`, so they carry over between the landing page, the sign-in page and the chat.
 
 ## Cloudflare Worker
 
@@ -192,30 +207,30 @@ It is responsible for:
 * calling OpenRouter
 * streaming the OpenRouter response back to the browser
 
-The Worker should contain these bindings:
+Its configuration lives in `wrangler.toml`:
+
+```text
+name = "api"
+main = "worker.js"
+```
 
 ### Variable
 
 ```text
-SUPABASE_URL
-```
-
-Example:
-
-```text
-https://your-project.supabase.co
+SUPABASE_URL      set in wrangler.toml under [vars]
 ```
 
 ### Secrets
 
+Secrets are not stored in the repository. They are read from GitHub Actions secrets and pushed to Cloudflare during deployment:
+
 ```text
 OPENROUTER_API_KEY
 TAVILY_API_KEY
+SUPABASE_ANON_KEY     (the Supabase publishable key)
 ```
 
 Do not commit these values to GitHub.
-
-Cloudflare Worker Secrets should be used for API keys and other sensitive credentials.
 
 ## OpenRouter
 
@@ -368,35 +383,69 @@ and configure the appropriate Google OAuth settings.
 
 ## Deployment
 
-The frontend can be deployed to GitHub Pages.
+### Frontend: GitHub Pages
 
-For this repository, the production website is:
+The frontend is served by GitHub Pages from the `main` branch, root folder.
+
+Production URL:
 
 ```text
 https://hosseinb1111.github.io/open-router-simple-ai/
 ```
 
-After pushing changes to the repository, GitHub Pages can serve the updated static files.
+### Worker: GitHub Actions to Cloudflare
 
-The Cloudflare Worker is deployed separately from the frontend.
+`.github/workflows/deploy-worker.yml` deploys the Worker automatically. It runs when `worker.js` or `wrangler.toml` changes on `main`, and it can also be started by hand from the Actions tab. Only the Worker is deployed. Frontend files are never sent to Cloudflare.
+
+One-time setup:
+
+1. In Cloudflare, create an API token from the **Edit Cloudflare Workers** template.
+2. In GitHub, go to **Settings → Secrets and variables → Actions** and add these repository secrets:
+
+```text
+CLOUDFLARE_API_TOKEN
+CLOUDFLARE_ACCOUNT_ID
+OPENROUTER_API_KEY
+TAVILY_API_KEY
+SUPABASE_ANON_KEY
+```
+
+The deploy workflow stops with a clear error if any of them is missing.
+
+### Supabase keep-alive
+
+Free Supabase projects pause after about a week without activity. `.github/workflows/supabase-keepalive.yml` reads one row from `profiles` every 12 hours and retries up to three times if Supabase does not answer with HTTP 200.
+
+It needs these repository secrets as well:
+
+```text
+SUPABASE_URL          for example https://your-project.supabase.co
+SUPABASE_ANON_KEY     the same publishable key the Worker uses
+```
+
+Keep in mind:
+
+* A keep-alive prevents inactivity pausing. It does not protect against a Supabase outage or against exceeding your plan's limits.
+* GitHub turns off scheduled workflows in public repositories after 60 days without repository activity. If the pings stop, open the **Actions** tab and re-enable the workflow.
 
 ## Environment variables and secrets
 
-Do not create a public `.env` file containing your real API keys.
+Do not create a public `.env` file containing your real API keys. `.gitignore` already excludes `.env`, `.dev.vars` and `.wrangler/`.
 
 For this project:
 
 ```text
-Frontend
-└── public Supabase configuration
+Frontend (public)
+└── Supabase URL and publishable key in login/script.js and chat.html
 
-Cloudflare Worker
-├── SUPABASE_URL
-├── OPENROUTER_API_KEY
-└── TAVILY_API_KEY
+Cloudflare Worker (secrets)
+├── SUPABASE_URL          wrangler.toml [vars]
+├── SUPABASE_ANON_KEY     GitHub secret, pushed to the Worker on deploy
+├── OPENROUTER_API_KEY    GitHub secret, pushed to the Worker on deploy
+└── TAVILY_API_KEY        GitHub secret, pushed to the Worker on deploy
 ```
 
-If you use GitHub Actions later, GitHub repository secrets can be used by the workflow, but they should not be injected into frontend JavaScript because anything shipped to the browser is public.
+GitHub secrets are only passed to the deploy step. They are never placed in frontend JavaScript, because anything shipped to the browser is public.
 
 ## Known limitations
 

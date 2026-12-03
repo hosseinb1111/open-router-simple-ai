@@ -1,0 +1,52 @@
+name: Supabase keep-alive
+
+# Free Supabase projects pause after about a week without activity.
+# This job makes one small read every 12 hours so the project stays awake.
+on:
+  schedule:
+    - cron: "23 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: Ping Supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Read one row from profiles
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::SUPABASE_URL and SUPABASE_ANON_KEY must be set as repository secrets"
+            exit 1
+          fi
+
+          url="${SUPABASE_URL%/}/rest/v1/profiles?select=id&limit=1"
+
+          for attempt in 1 2 3; do
+            status=$(curl --silent --show-error \
+              --output /tmp/response.txt \
+              --write-out "%{http_code}" \
+              --max-time 30 \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              "$url") || true
+
+            echo "Attempt $attempt: HTTP ${status:-000}"
+
+            if [ "$status" = "200" ]; then
+              echo "Supabase responded. Project is awake."
+              exit 0
+            fi
+
+            sleep $((attempt * 15))
+          done
+
+          echo "::error::Supabase did not return HTTP 200 after 3 attempts"
+          cat /tmp/response.txt 2>/dev/null || true
+          exit 1
