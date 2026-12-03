@@ -5,11 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free AI</title>
   <meta name="description" content="Free AI chat powered by OpenRouter.">
-  <meta name="theme-color" content="#17181b">
+  <meta name="theme-color" content="#0b0b10">
+
+  <!-- Apply the saved theme and text direction before the first paint. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem("free-ai-theme");
+        var dir = localStorage.getItem("free-ai-dir");
+        var rtlLanguage = /^(fa|ar|he|ur)\b/i.test(navigator.language || "");
+        root.dataset.theme = theme === "light" ? "light" : "dark";
+        root.dir = (dir === "rtl" || dir === "ltr") ? dir : (rtlLanguage ? "rtl" : "ltr");
+      } catch (error) {
+        root.dataset.theme = "dark";
+      }
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -18,83 +34,86 @@
 
   <style>
     :root {
-      --bg: #1a1b1e;
-      --sidebar: #17181b;
-      --sidebar-hover: #212226;
-      --surface: #1a1b1e;
-      --surface-hover: #232427;
-      --input: #202124;
-      --elevated: #1f2023;
+      --bg: #0b0b10;
+      --sidebar: rgba(255, 255, 255, .035);
+      --sidebar-hover: rgba(255, 255, 255, .055);
+      --surface: transparent;
+      --surface-hover: rgba(255, 255, 255, .09);
+      --input: rgba(255, 255, 255, .055);
+      --elevated: #14141b;
 
-      --text: #e9e9ec;
-      --text-secondary: #a3a3ab;
-      --text-muted: #6c6d74;
+      --text: #eceff5;
+      --text-secondary: #9aa4b2;
+      --text-muted: #5f6a79;
 
-      --border: rgba(255, 255, 255, 0.07);
-      --border-strong: rgba(255, 255, 255, 0.13);
+      --border: rgba(255, 255, 255, .08);
+      --border-strong: rgba(255, 255, 255, .14);
 
-      --accent: #6c8eff;
-      --accent-hover: #5a7cf0;
-      --accent-soft: rgba(108, 142, 255, 0.14);
-      --accent-text: #a9bcff;
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --accent-soft: rgba(16, 185, 129, .14);
+      --accent-text: #34d399;
 
-      --success: #4caf7d;
-      --danger: #e5534b;
-      --danger-soft: rgba(229, 83, 75, 0.13);
-      --warning: #d9a441;
+      --success: #34d399;
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, .13);
+      --warning: #fbbf24;
 
-      --user-message: #2a2c31;
-      --code-bg: #131417;
-      --code-header: #17181b;
+      --user-message: rgba(255, 255, 255, .07);
+      --code-bg: rgba(0, 0, 0, .3);
+      --code-header: rgba(255, 255, 255, .04);
 
-      --radius-sm: 5px;
-      --radius-md: 8px;
-      --radius-lg: 11px;
+      --radius-sm: 9px;
+      --radius-md: 11px;
+      --radius-lg: 14px;
 
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+      --shadow-md: 0 8px 26px rgba(0, 0, 0, .3);
+      --sh: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 26px rgba(0, 0, 0, .3);
 
-      --ease: cubic-bezier(0.2, 0, 0, 1);
-      --fast: 0.12s;
-      --normal: 0.18s;
+      --ease: cubic-bezier(.4, 0, .2, 1);
+      --fast: .15s;
+      --normal: .24s;
+      --t3: .4s;
 
-      --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: "SFMono-Regular", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-      --font-fa: "Vazirmatn", "Tahoma", "Segoe UI", sans-serif;
+      --font-ui: 'Vazirmatn', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-fa: 'Vazirmatn', system-ui, sans-serif;
     }
 
     [data-theme="light"] {
-      --bg: #fbfbfa;
-      --sidebar: #f3f3f2;
-      --sidebar-hover: #e9e9e7;
-      --surface: #fbfbfa;
-      --surface-hover: #eeeeec;
-      --input: #f0f0ee;
+      --bg: #f3f5f9;
+      --sidebar: rgba(255, 255, 255, .8);
+      --sidebar-hover: rgba(15, 23, 42, .04);
+      --surface: transparent;
+      --surface-hover: rgba(15, 23, 42, .075);
+      --input: rgba(255, 255, 255, .85);
       --elevated: #ffffff;
 
-      --text: #1c1c1f;
-      --text-secondary: #5c5c63;
-      --text-muted: #8a8a90;
+      --text: #111826;
+      --text-secondary: #54606f;
+      --text-muted: #828d9b;
 
-      --border: rgba(0, 0, 0, 0.08);
-      --border-strong: rgba(0, 0, 0, 0.14);
+      --border: rgba(15, 23, 42, .09);
+      --border-strong: rgba(15, 23, 42, .16);
 
-      --accent: #4b6fe0;
-      --accent-hover: #3d5dc9;
-      --accent-soft: rgba(75, 111, 224, 0.10);
-      --accent-text: #3d5dc9;
+      --accent: #059669;
+      --accent-hover: #10b981;
+      --accent-soft: rgba(5, 150, 105, .13);
+      --accent-text: #059669;
 
-      --success: #2f8f5e;
-      --danger: #d33b33;
-      --danger-soft: rgba(211, 59, 51, 0.09);
-      --warning: #b3791f;
+      --success: #059669;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, .12);
+      --warning: #d97706;
 
-      --user-message: #eceef2;
-      --code-bg: #f4f4f3;
-      --code-header: #ebebe9;
+      --user-message: rgba(15, 23, 42, .05);
+      --code-bg: rgba(15, 23, 42, .04);
+      --code-header: rgba(15, 23, 42, .04);
 
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
-      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.08);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, .07);
+      --sh: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .07);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -965,10 +984,107 @@
       0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
       30% { opacity: 1; transform: translateY(-3px); }
     }
+
+    /* =========================================================
+       GLASSMORPHISM LAYER
+       Same look as the sign-in and landing pages.
+    ========================================================= */
+
+    .bgw {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--bg);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bgw i {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      filter: blur(130px);
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+      opacity: .09;
+    }
+
+    .bgw i:first-child { top: -200px; right: -140px; }
+    .bgw i:last-child { bottom: -220px; left: -140px; opacity: .06; }
+
+    /* Colour changes animate only while the theme is switching. */
+    html.tz,
+    html.tz * {
+      transition: background-color var(--t3) var(--e), color var(--t3) var(--e), border-color var(--t3) var(--e);
+    }
+
+    body { background: var(--bg); }
+    .app,
+    .chat,
+    .composer-wrap { background: transparent; }
+
+    .sidebar,
+    .composer,
+    .chat-header {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .sidebar { background: var(--sidebar); }
+
+    .composer {
+      background: var(--input);
+      border-color: var(--border-strong);
+      box-shadow: var(--sh);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--input);
+    }
+
+    .icon-btn.txt-btn {
+      width: auto;
+      padding: 0 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    html[data-theme="dark"] .i-sun,
+    html[data-theme="light"] .i-moon {
+      display: none;
+    }
+
+    /* Title width: a percentage of a shrink-to-fit parent collapses, so use the viewport. */
+    .current-tab {
+      max-width: min(640px, 70vw);
+    }
+
+    /* Right-to-left layout: the sidebar moves to the right edge. */
+    html[dir="rtl"] .sidebar {
+      border-right: 0;
+      border-left: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      html[dir="rtl"] .sidebar {
+        left: auto;
+        right: 0;
+        transform: translateX(100%);
+      }
+
+      html[dir="rtl"] .sidebar.open {
+        transform: translateX(0);
+      }
+    }
   </style>
 </head>
 
 <body>
+
+<div class="bgw" aria-hidden="true"><i></i><i></i></div>
 
 <div class="app">
 
@@ -1048,10 +1164,17 @@
       </div>
 
       <div class="header-actions">
-        <button id="themeBtn" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">
-          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button id="dirBtn" class="icon-btn txt-btn" type="button" title="Switch text direction" aria-label="Switch text direction">
+          <span id="dirLabel">LTR</span>
+        </button>
+
+        <button id="themeBtn" class="icon-btn" type="button" title="Switch theme" aria-label="Switch between light and dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2 M12 20v2 M4.93 4.93l1.42 1.42 M17.65 17.65l1.42 1.42 M2 12h2 M20 12h2 M4.93 19.07l1.42-1.42 M17.65 6.35l1.42-1.42"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.7 6.7 0 0 0 21 12.8z"/>
           </svg>
         </button>
       </div>
@@ -1152,7 +1275,6 @@
   const webSearchBtn = document.getElementById("webSearchBtn");
   const searchStatus = document.getElementById("searchStatus");
   const themeBtn = document.getElementById("themeBtn");
-  const themeIcon = document.getElementById("themeIcon");
   const toastEl = document.getElementById("toast");
   const sidebarEl = document.getElementById("sidebar");
   const sidebarBackdrop = document.getElementById("sidebarBackdrop");
@@ -1186,33 +1308,36 @@
     toastTimer = setTimeout(() => { toastEl.classList.remove("show"); }, 2500);
   }
 
-  function loadTheme() {
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved) { document.documentElement.dataset.theme = saved; }
+  const htmlEl = document.documentElement;
+  const dirBtn = document.getElementById("dirBtn");
+  const dirLabel = document.getElementById("dirLabel");
+  const DIR_KEY = "free-ai-dir";
+  let themeTimer = null;
+
+  function setTheme(theme) {
+    htmlEl.classList.add("tz");
+    htmlEl.dataset.theme = theme;
+    localStorage.setItem(THEME_KEY, theme);
+
+    clearTimeout(themeTimer);
+    themeTimer = setTimeout(() => htmlEl.classList.remove("tz"), 450);
   }
 
-  function updateThemeIcon() {
-    const dark = document.documentElement.dataset.theme === "dark";
-    if (dark) {
-      themeIcon.innerHTML = `
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2 M12 20v2 M4.93 4.93l1.42 1.42 M17.65 17.65l1.42 1.42 M2 12h2 M20 12h2 M4.93 19.07l1.42-1.42 M17.65 6.35l1.42-1.42"/>
-      `;
-    } else {
-      themeIcon.innerHTML = `<path d="M21 12.8A8.5 8.5 0 1 1 11.2 3A6.7 6.7 0 0 0 21 12.8z"/>`;
-    }
+  function setDirection(dir) {
+    htmlEl.dir = dir;
+    localStorage.setItem(DIR_KEY, dir);
+    dirLabel.textContent = dir === "rtl" ? "RTL" : "LTR";
   }
 
   themeBtn.addEventListener("click", () => {
-    const current = document.documentElement.dataset.theme;
-    const next = current === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem(THEME_KEY, next);
-    updateThemeIcon();
+    setTheme(htmlEl.dataset.theme === "light" ? "dark" : "light");
   });
 
-  loadTheme();
-  updateThemeIcon();
+  dirBtn.addEventListener("click", () => {
+    setDirection(htmlEl.dir === "rtl" ? "ltr" : "rtl");
+  });
+
+  dirLabel.textContent = htmlEl.dir === "rtl" ? "RTL" : "LTR";
 
   function openSidebar() {
     sidebarEl.classList.add("open");
