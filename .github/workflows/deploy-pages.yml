@@ -85,12 +85,11 @@ jobs:
             );
           '
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+          - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
         with:
-          path: _site
-          # Keeps .nojekyll, which v5 skips by default.
-          include-hidden-files: true
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
   deploy:
     name: Deploy to GitHub Pages
