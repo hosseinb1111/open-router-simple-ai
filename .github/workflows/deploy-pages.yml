@@ -51,6 +51,11 @@ jobs:
               ;;
           esac
 
+          if [ "$SUPABASE_URL" = "https://your-project-ref.supabase.co" ] || [ "$SUPABASE_URL" = "https://your-project-ref.supabase.co/" ]; then
+            echo "::error::SUPABASE_URL is still the placeholder. Use your project URL from Supabase."
+            missing=1
+          fi
+
           exit $missing
 
       - name: Assemble site
@@ -85,11 +90,13 @@ jobs:
             );
           '
 
-          - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
         with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: _site
+          # Keeps .nojekyll, which v5 skips by default.
+          include-hidden-files: true
 
   deploy:
     name: Deploy to GitHub Pages
@@ -105,3 +112,5 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
