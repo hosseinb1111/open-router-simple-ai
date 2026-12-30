@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free AI</title>
+  <link rel="canonical" href="./index/">
+  <meta http-equiv="refresh" content="0; url=./index/">
+
+  <script>
+    /*
+     * Supabase returns OAuth tokens or errors in the URL hash.
+     * Send those to the login page so they are not lost.
+     */
+    (function () {
+      var target = /access_token=|error=/.test(window.location.hash)
+        ? "./login/"
+        : "./index/";
+
+      window.location.replace(
+        target + window.location.search + window.location.hash
+      );
+    })();
+  </script>
+</head>
+<body>
+  <p><a href="./index/">Continue to Free AI</a></p>
+</body>
+</html>
