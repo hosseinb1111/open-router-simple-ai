@@ -144,7 +144,11 @@
       border-radius: var(--radius-sm);
     }
 
+<<<<<<< HEAD
     .app { width: 100%; height: 100vh; display: flex; background: var(--bg); }
+=======
+    .app { width: 100%; height: 100vh; height: 100dvh; display: flex; background: var(--bg); }
+>>>>>>> pushing-the-new-version
 
     .sidebar {
       width: 264px;
@@ -238,10 +242,15 @@
 
     .chat-group-label {
       padding: 12px 9px 5px;
+<<<<<<< HEAD
       font-size: 10.5px;
       font-weight: 650;
       letter-spacing: 0.4px;
       text-transform: uppercase;
+=======
+      font-size: 11.5px;
+      font-weight: 600;
+>>>>>>> pushing-the-new-version
       color: var(--text-muted);
     }
     .chat-group-label:first-child { padding-top: 6px; }
@@ -779,7 +788,11 @@
     .scroll-bottom-btn {
       position: absolute;
       left: 50%;
+<<<<<<< HEAD
       bottom: 14px;
+=======
+      bottom: calc(100% + 10px);
+>>>>>>> pushing-the-new-version
       transform: translate(-50%, 8px);
       display: flex;
       align-items: center;
@@ -897,9 +910,15 @@
     .toast {
       position: fixed;
       left: 50%;
+<<<<<<< HEAD
       bottom: 22px;
       z-index: 100;
       transform: translate(-50%, 10px);
+=======
+      top: 14px;
+      z-index: 100;
+      transform: translate(-50%, -10px);
+>>>>>>> pushing-the-new-version
       padding: 9px 14px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
@@ -1015,7 +1034,11 @@
     /* Colour changes animate only while the theme is switching. */
     html.tz,
     html.tz * {
+<<<<<<< HEAD
       transition: background-color var(--t3) var(--e), color var(--t3) var(--e), border-color var(--t3) var(--e);
+=======
+      transition: background-color var(--t3) var(--ease), color var(--t3) var(--ease), border-color var(--t3) var(--ease);
+>>>>>>> pushing-the-new-version
     }
 
     body { background: var(--bg); }
@@ -1079,6 +1102,80 @@
         transform: translateX(0);
       }
     }
+<<<<<<< HEAD
+=======
+
+    /* =========================================================
+       UX POLISH: touch devices, dialogs, errors, mobile header
+    ========================================================= */
+
+    .mobile-new-btn { display: none; }
+
+    .chat-item:focus-within .chat-item-actions { opacity: 1; }
+
+    @media (hover: none) {
+      .chat-item-actions { opacity: 1; }
+      .composer-hint { display: none; }
+    }
+
+    .confirm-dialog {
+      width: min(92vw, 360px);
+      padding: 20px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-md);
+    }
+    .confirm-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+    .confirm-dialog[open] { animation: messageIn var(--normal) var(--ease); }
+
+    .confirm-title { font-size: 15px; font-weight: 650; margin-bottom: 6px; }
+    .confirm-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    .btn {
+      padding: 7px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: background var(--fast) var(--ease), color var(--fast) var(--ease);
+    }
+    .btn-ghost { color: var(--text-secondary); }
+    .btn-ghost:hover { background: var(--surface-hover); color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { filter: brightness(1.08); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-hover); }
+
+    .message-error {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--danger-soft);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-new-btn { display: grid; place-items: center; margin-right: 4px; }
+      .mobile-new-btn svg { width: 18px; height: 18px; }
+      /* 16px stops iOS Safari from zooming in when a field is focused. */
+      .composer textarea,
+      .sidebar-search input { font-size: 16px; }
+    }
+>>>>>>> pushing-the-new-version
   </style>
 </head>
 
@@ -1164,6 +1261,16 @@
       </div>
 
       <div class="header-actions">
+<<<<<<< HEAD
+=======
+        <button id="mobileNewChatBtn" class="icon-btn mobile-new-btn" type="button" title="New chat" aria-label="New chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 5v14"/>
+            <path d="M5 12h14"/>
+          </svg>
+        </button>
+
+>>>>>>> pushing-the-new-version
         <button id="dirBtn" class="icon-btn txt-btn" type="button" title="Switch text direction" aria-label="Switch text direction">
           <span id="dirLabel">LTR</span>
         </button>
@@ -1193,7 +1300,11 @@
       </button>
 
       <div class="composer">
+<<<<<<< HEAD
         <button id="webSearchBtn" class="web-search-btn" type="button" title="Toggle web search" aria-label="Toggle web search">
+=======
+        <button id="webSearchBtn" class="web-search-btn" type="button" aria-pressed="false" title="Toggle web search" aria-label="Toggle web search">
+>>>>>>> pushing-the-new-version
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="7"/>
             <path d="m20 20-4-4"/>
@@ -1228,7 +1339,20 @@
 
 </div>
 
+<<<<<<< HEAD
 <div id="toast" class="toast"></div>
+=======
+<dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+  <h2 id="confirmTitle" class="confirm-title"></h2>
+  <p id="confirmText" class="confirm-text"></p>
+  <div class="confirm-actions">
+    <button id="confirmCancel" class="btn btn-ghost" type="button">Cancel</button>
+    <button id="confirmOk" class="btn btn-danger" type="button">Delete</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+>>>>>>> pushing-the-new-version
 
 <script src="config.js"></script>
 <script>
@@ -1324,6 +1448,61 @@
     toastTimer = setTimeout(() => { toastEl.classList.remove("show"); }, 2500);
   }
 
+<<<<<<< HEAD
+=======
+  /* =========================================================
+     DIALOGS, MOBILE HEADER, KEYBOARD
+  ========================================================= */
+
+  const mobileNewChatBtn = document.getElementById("mobileNewChatBtn");
+  const confirmDialog = document.getElementById("confirmDialog");
+  const confirmTitleEl = document.getElementById("confirmTitle");
+  const confirmTextEl = document.getElementById("confirmText");
+  const confirmOkBtn = document.getElementById("confirmOk");
+  const confirmCancelBtn = document.getElementById("confirmCancel");
+
+  /* Enter sends only with a physical keyboard. On touch screens it adds a new line. */
+  const hasPhysicalKeyboard = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  let confirmResolver = null;
+
+  function askConfirm({ title, text, confirmLabel }) {
+    confirmTitleEl.textContent = title;
+    confirmTextEl.textContent = text;
+    confirmOkBtn.textContent = confirmLabel;
+
+    return new Promise(resolve => {
+      confirmResolver = resolve;
+      confirmDialog.showModal();
+      confirmCancelBtn.focus();
+    });
+  }
+
+  confirmCancelBtn.addEventListener("click", () => confirmDialog.close());
+
+  confirmOkBtn.addEventListener("click", () => {
+    const resolve = confirmResolver;
+    confirmResolver = null;
+    confirmDialog.close();
+    if (resolve) { resolve(true); }
+  });
+
+  confirmDialog.addEventListener("close", () => {
+    const resolve = confirmResolver;
+    confirmResolver = null;
+    if (resolve) { resolve(false); }
+  });
+
+  mobileNewChatBtn.addEventListener("click", () => newChatBtn.click());
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && sidebarEl.classList.contains("open")) {
+      closeSidebar();
+      mobileNavBtn.focus();
+    }
+  });
+
+>>>>>>> pushing-the-new-version
   const htmlEl = document.documentElement;
   const dirBtn = document.getElementById("dirBtn");
   const dirLabel = document.getElementById("dirLabel");
@@ -1387,6 +1566,21 @@
     return data.session;
   }
 
+<<<<<<< HEAD
+=======
+  /* Reuse the current session unless it expires within a minute. */
+  async function getRequestSession() {
+    const expiresAt = currentSession?.expires_at;
+    const stillFresh = Boolean(expiresAt) && expiresAt * 1000 - Date.now() > 60000;
+
+    if (currentSession && stillFresh) {
+      return currentSession;
+    }
+
+    return ensureFreshSession();
+  }
+
+>>>>>>> pushing-the-new-version
   async function initializeAuth() {
     const { data, error } = await supabaseClient.auth.getSession();
 
@@ -1548,6 +1742,22 @@
         closeSidebar();
       });
 
+<<<<<<< HEAD
+=======
+      /* Chat rows are buttons for keyboard and screen reader users. */
+      item.tabIndex = 0;
+      item.setAttribute("role", "button");
+      item.setAttribute("aria-current", currentChat && currentChat.id === chat.id ? "true" : "false");
+
+      item.addEventListener("keydown", event => {
+        if (event.target === item && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          openChat(chat.id);
+          closeSidebar();
+        }
+      });
+
+>>>>>>> pushing-the-new-version
       chatsList.appendChild(item);
     }
   }
@@ -1626,7 +1836,15 @@
 
   async function deleteChat(chatId) {
 
+<<<<<<< HEAD
     const confirmed = window.confirm("Delete this entire conversation?");
+=======
+    const confirmed = await askConfirm({
+      title: "Delete this chat?",
+      text: "This removes the conversation and all of its messages. This cannot be undone.",
+      confirmLabel: "Delete"
+    });
+>>>>>>> pushing-the-new-version
 
     if (!confirmed) { return; }
 
@@ -1730,7 +1948,15 @@
 
   async function deleteMessage(messageId) {
 
+<<<<<<< HEAD
     const confirmed = window.confirm("Delete this message?");
+=======
+    const confirmed = await askConfirm({
+      title: "Delete this message?",
+      text: "This message will be removed from the conversation.",
+      confirmLabel: "Delete"
+    });
+>>>>>>> pushing-the-new-version
 
     if (!confirmed) { return; }
 
@@ -2058,6 +2284,10 @@
     webSearchEnabled = !webSearchEnabled;
 
     webSearchBtn.classList.toggle("active", webSearchEnabled);
+<<<<<<< HEAD
+=======
+    webSearchBtn.setAttribute("aria-pressed", String(webSearchEnabled));
+>>>>>>> pushing-the-new-version
     searchStatus.classList.toggle("active", webSearchEnabled);
     currentTabSearch.hidden = !webSearchEnabled;
 
@@ -2176,7 +2406,11 @@
     return { row, content };
   }
 
+<<<<<<< HEAD
   async function readStream(response, contentElement) {
+=======
+  async function readStream(response, contentElement, streamState) {
+>>>>>>> pushing-the-new-version
 
     if (!response.body) {
       throw new Error("The Worker did not return a stream.");
@@ -2187,6 +2421,7 @@
 
     let buffer = "";
     let answer = "";
+<<<<<<< HEAD
 
     while (true) {
 
@@ -2227,6 +2462,68 @@
       }
     }
 
+=======
+    let paintQueued = false;
+
+    /* Re-render the markdown at most once per frame instead of once per token. */
+    function paint() {
+      paintQueued = false;
+      applyTextDirection(contentElement, answer);
+      contentElement.innerHTML = renderMarkdown(answer);
+      enhanceCodeBlocks(contentElement);
+      scrollToBottom();
+    }
+
+    function queuePaint() {
+      if (!paintQueued) {
+        paintQueued = true;
+        requestAnimationFrame(paint);
+      }
+    }
+
+    try {
+
+      while (true) {
+
+        const { value, done } = await reader.read();
+        if (done) { break; }
+
+        buffer += decoder.decode(value, { stream: true });
+
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
+
+        for (const rawLine of lines) {
+
+          const line = rawLine.trim();
+          if (!line.startsWith("data:")) { continue; }
+
+          const payload = line.slice(5).trim();
+          if (payload === "[DONE]") { continue; }
+
+          let parsed;
+
+          try {
+            parsed = JSON.parse(payload);
+          } catch {
+            continue;
+          }
+
+          const delta = parsed?.choices?.[0]?.delta?.content;
+          if (typeof delta !== "string") { continue; }
+
+          answer += delta;
+          streamState.text = answer;
+          queuePaint();
+        }
+      }
+
+    } finally {
+      /* Show everything received so far, including when the user presses Stop. */
+      if (answer) { paint(); }
+    }
+
+>>>>>>> pushing-the-new-version
     return answer;
   }
 
@@ -2249,10 +2546,73 @@
     });
   }
 
+<<<<<<< HEAD
+=======
+  /* Save a finished answer and swap the streaming row for a normal message row. */
+  async function finishAnswer(row, text, chatId) {
+
+    /* The user may have switched chats while the answer streamed. */
+    if (!currentChat || currentChat.id !== chatId) {
+      row.remove();
+      return;
+    }
+
+    let saved;
+
+    try {
+      saved = await saveMessage("assistant", text);
+    } catch (error) {
+      console.error("saveMessage:", error);
+      showToast("The answer is shown, but it could not be saved.");
+      return;
+    }
+
+    await touchChat();
+
+    if (row.isConnected) {
+      row.replaceWith(renderMessage(saved, messageRecords.length - 1));
+    }
+
+    await loadChats();
+  }
+
+  function showGenerationError(row, message) {
+
+    const box = document.createElement("div");
+    box.className = "message-error";
+    box.setAttribute("role", "alert");
+
+    const text = document.createElement("span");
+    text.textContent = message;
+
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "btn btn-accent";
+    retry.textContent = "Try again";
+
+    retry.addEventListener("click", () => {
+      const lastIndex = messageRecords.length - 1;
+
+      if (lastIndex >= 0 && messageRecords[lastIndex].role === "user") {
+        retryMessage(lastIndex);
+      }
+    });
+
+    box.append(text, retry);
+    row.querySelector(".message-container").replaceChildren(box);
+  }
+
+>>>>>>> pushing-the-new-version
   async function generateResponse() {
 
     if (!currentChat) { return; }
 
+<<<<<<< HEAD
+=======
+    const chatId = currentChat.id;
+    const streamState = { text: "" };
+
+>>>>>>> pushing-the-new-version
     isGenerating = true;
     controller = new AbortController();
 
@@ -2262,7 +2622,11 @@
 
     try {
 
+<<<<<<< HEAD
       let session = await ensureFreshSession();
+=======
+      let session = await getRequestSession();
+>>>>>>> pushing-the-new-version
       if (!session) { return; }
 
       let response = await callWorker(session);
@@ -2295,12 +2659,17 @@
         throw new Error(errorMessage);
       }
 
+<<<<<<< HEAD
       const answer = await readStream(response, streamMessage.content);
+=======
+      const answer = await readStream(response, streamMessage.content, streamState);
+>>>>>>> pushing-the-new-version
 
       if (!answer.trim()) {
         throw new Error("The AI returned an empty response.");
       }
 
+<<<<<<< HEAD
       // Keep the completed answer visible while the database save finishes.
       await saveMessage("assistant", answer);
       await touchChat();
@@ -2314,11 +2683,29 @@
 
       if (error.name === "AbortError") {
         showToast("Generation stopped.");
+=======
+      await finishAnswer(streamMessage.row, answer, chatId);
+
+    } catch (error) {
+
+      if (error.name === "AbortError") {
+        /* Stop keeps the part of the answer that already arrived. */
+        if (streamState.text.trim()) {
+          await finishAnswer(streamMessage.row, streamState.text, chatId);
+        } else {
+          streamMessage.row.remove();
+          showToast("Generation stopped.");
+        }
+>>>>>>> pushing-the-new-version
         return;
       }
 
       console.error("AI request failed:", error);
+<<<<<<< HEAD
       showToast(error.message || "Something went wrong.");
+=======
+      showGenerationError(streamMessage.row, error.message || "Something went wrong.");
+>>>>>>> pushing-the-new-version
 
     } finally {
 
@@ -2326,7 +2713,12 @@
       controller = null;
 
       updateSendButton();
+<<<<<<< HEAD
       userInput.focus();
+=======
+
+      if (hasPhysicalKeyboard) { userInput.focus(); }
+>>>>>>> pushing-the-new-version
     }
   }
 
@@ -2350,6 +2742,7 @@
       return;
     }
 
+<<<<<<< HEAD
     if (!currentChat) {
       currentChat = await createChat(makeChatTitle(text));
       if (!currentChat) { return; }
@@ -2374,6 +2767,50 @@
     userNearBottom = true;
     renderMessages();
 
+=======
+    /* Clear the box at once. The text comes back if saving fails. */
+    userInput.value = "";
+    resizeInput();
+    updateSendButton();
+
+    const restoreDraft = message => {
+      userInput.value = text;
+      resizeInput();
+      updateSendButton();
+      showToast(message);
+    };
+
+    if (!currentChat) {
+      const chat = await createChat(makeChatTitle(text));
+
+      if (!chat) {
+        restoreDraft("Could not start a new chat.");
+        return;
+      }
+    } else if (currentChat.title === "New chat") {
+      await updateChatTitle(makeChatTitle(text));
+    }
+
+    /* Show the message immediately. It is replaced by the saved copy below. */
+    const pending = { id: `pending-${Date.now()}`, role: "user", content: text };
+
+    messageRecords.push(pending);
+    userNearBottom = true;
+    renderMessages();
+
+    try {
+      await saveMessage("user", text);
+    } catch (error) {
+      messageRecords = messageRecords.filter(message => message !== pending);
+      renderMessages();
+      restoreDraft(error.message || "Could not save your message.");
+      return;
+    }
+
+    messageRecords = messageRecords.filter(message => message !== pending);
+
+    await touchChat();
+>>>>>>> pushing-the-new-version
     await generateResponse();
   }
 
@@ -2393,7 +2830,11 @@
   sendBtn.addEventListener("click", sendMessage);
 
   userInput.addEventListener("keydown", event => {
+<<<<<<< HEAD
     if (event.key === "Enter" && !event.shiftKey) {
+=======
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing && hasPhysicalKeyboard) {
+>>>>>>> pushing-the-new-version
       event.preventDefault();
       if (!isGenerating) { sendMessage(); }
     }
